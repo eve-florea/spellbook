@@ -15,8 +15,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="preload" as="image" href="assets/attic.webp" media="(min-width: 900px)">
-<link rel="preload" as="image" href="assets/attic-mobile.webp" media="(max-width: 899.98px)">
+<link rel="preload" as="image" fetchpriority="high" href="assets/attic.webp" media="(min-width: 900px)">
+<link rel="preload" as="image" fetchpriority="high" href="assets/attic-mobile.webp" media="(max-width: 899.98px)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
@@ -35,13 +35,14 @@ body{margin:0;background:#1E1A22;color:#0A1B24}
 .D a{color:#C2410C}
 .D a:hover{color:#9A3412}
 .D .fit{width:100%;overflow:hidden}
-.D .pg{position:relative;width:1440px;margin:0 auto;font-family:Inter,sans-serif;color:#0A1B24;background:#1E1A22;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+/* --k is 1 at 1440 and up, and grows as the canvas shrinks: labels stay about 11px and body text 13px on screen */
+.D .pg{--k:1;--lab:calc(11px*var(--k));--txt:calc(13px*var(--k));position:relative;width:1440px;margin:0 auto;font-family:Inter,sans-serif;color:#0A1B24;background:#1E1A22;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 .D .d{font-family:Silkscreen,monospace;font-weight:400}
 .D .pn{background:#FFF4E6;box-shadow:0 -4px 0 #0A1B24,0 4px 0 #0A1B24,-4px 0 0 #0A1B24,4px 0 0 #0A1B24,8px 8px 0 4px rgba(10,27,36,.3)}
-.D .eb{font-family:Silkscreen,monospace;font-size:14px;color:#C2410C;letter-spacing:.04em;margin:0}
+.D .eb{font-family:Silkscreen,monospace;font-size:max(14px,var(--lab));color:#C2410C;letter-spacing:.04em;margin:0}
 .D .h2{font-family:Silkscreen,monospace;font-weight:400;font-size:48px;line-height:1.05;margin:10px 0 0}
-.D .sub{font-size:18px;line-height:1.5;color:#2B3A42;margin:10px 0 0}
-.D .btn{display:inline-flex;align-items:center;height:48px;padding:0 20px;background:#E0531A;color:#fff;font-family:Silkscreen,monospace;font-size:14px;text-decoration:none;box-shadow:0 -4px 0 #0A1B24,0 4px 0 #0A1B24,-4px 0 0 #0A1B24,4px 0 0 #0A1B24;white-space:nowrap}
+.D .sub{font-size:max(18px,var(--txt));line-height:1.5;color:#2B3A42;margin:10px 0 0}
+.D .btn{display:inline-flex;align-items:center;height:48px;padding:0 20px;background:#E0531A;color:#fff;font-family:Silkscreen,monospace;font-size:max(14px,var(--lab));text-decoration:none;box-shadow:0 -4px 0 #0A1B24,0 4px 0 #0A1B24,-4px 0 0 #0A1B24,4px 0 0 #0A1B24;white-space:nowrap}
 .D .btn:hover{color:#fff;background:#C2410C}
 .D .btn2{background:#FFF4E6;color:#0A1B24}
 .D .btn2:hover{background:#F3C553;color:#0A1B24}
@@ -64,13 +65,13 @@ body{margin:0;background:#1E1A22;color:#0A1B24}
 .D .wrap{position:relative;z-index:2;max-width:1440px;margin:0 auto;padding:0 96px;box-sizing:border-box}
 .D .nav{position:absolute;z-index:5;left:calc(50% - 624px);right:calc(50% - 624px);top:28px;height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 20px 0 24px;box-sizing:border-box}
 .D .navl{display:flex;gap:28px}
-.D .navl a{font-family:Silkscreen,monospace;font-size:13px;color:#0A1B24;text-decoration:none}
+.D .navl a{font-family:Silkscreen,monospace;font-size:max(13px,var(--lab));color:#0A1B24;text-decoration:none}
 .D .navl a:hover{color:#C2410C}
 .D .hero{position:absolute;z-index:5;left:112px;bottom:110px;width:520px;padding:30px 36px;box-sizing:border-box}
 .D .h1{font-size:58px;line-height:1;margin:16px 0 0;color:#E0531A;text-shadow:4px 4px 0 #0A1B24;white-space:nowrap}
 .D .now{display:flex;align-items:center;gap:10px;margin:16px 0 0;padding:10px 12px;background:#0A1B24;color:#FFF4E6;font:500 13px/1.4 'JetBrains Mono',monospace}
 .D .now i{flex:none;width:10px;height:10px;background:#5BD68A}
-.D .start{position:absolute;z-index:5;left:50%;bottom:124px;transform:translateX(-50%);font-size:14px;text-decoration:none;color:#0A1B24;background:#FFF4E6;padding:10px 14px;box-shadow:0 -4px 0 #0A1B24,0 4px 0 #0A1B24,-4px 0 0 #0A1B24,4px 0 0 #0A1B24}
+.D .start{position:absolute;z-index:5;left:50%;bottom:124px;transform:translateX(-50%);font-size:max(14px,var(--lab));text-decoration:none;color:#0A1B24;background:#FFF4E6;padding:10px 14px;box-shadow:0 -4px 0 #0A1B24,0 4px 0 #0A1B24,-4px 0 0 #0A1B24,4px 0 0 #0A1B24}
 .D .start:hover{background:#F3C553;color:#0A1B24}
 .D .s2 .art{aspect-ratio:1200/805;width:max(110.2%,calc(1096px*1200/805));top:0;transform:translateX(-50%);left:45.4%}
 .D .s2 .spr{left:50%;bottom:32.8%;height:52%;transform:translateX(-50%)}
@@ -80,8 +81,8 @@ body{margin:0;background:#1E1A22;color:#0A1B24}
 .D .tab:hover{transform:translateX(4px)}
 .D .ic{position:relative;flex:none;width:52px;height:52px;overflow:hidden;background:#E9DCC6;box-shadow:inset 0 0 0 2px #0A1B24}
 .D .ic img{position:absolute;width:100px;left:-24px;top:-2px}
-.D .tn{display:block;font-family:Silkscreen,monospace;font-size:16px}
-.D .tm{display:block;font:500 12px/1.4 'JetBrains Mono',monospace;color:#2B3A42;margin-top:4px}
+.D .tn{display:block;font-family:Silkscreen,monospace;font-size:max(16px,var(--lab))}
+.D .tm{display:block;font:500 max(12px,var(--lab))/1.4 'JetBrains Mono',monospace;color:#2B3A42;margin-top:4px}
 .D .right{display:flex;flex-direction:column;justify-content:center;gap:28px;padding-bottom:110px}
 .D .np{flex:none;padding:26px 30px;display:flex;flex-direction:column}
 .D .np p{margin:0}
@@ -90,7 +91,7 @@ body{margin:0;background:#1E1A22;color:#0A1B24}
 .D .cabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px;margin-top:36px}
 .D .cab{display:flex;flex-direction:column;border:0;padding:0;cursor:pointer;font:inherit;background:none;transition:transform .15s ease;text-align:center}
 .D .cab:hover{transform:translateY(-6px)}
-.D .marq{display:flex;align-items:center;justify-content:center;min-height:66px;padding:8px;font-family:Silkscreen,monospace;font-size:12.5px;line-height:1.2;color:#0A1B24;box-shadow:0 -4px 0 #0A1B24,-4px 0 0 #0A1B24,4px 0 0 #0A1B24}
+.D .marq{display:flex;align-items:center;justify-content:center;min-height:max(66px,calc(16px + 40px*var(--k)));padding:8px;font-family:Silkscreen,monospace;font-size:max(12.5px,var(--lab));line-height:1.2;color:#0A1B24;box-shadow:0 -4px 0 #0A1B24,-4px 0 0 #0A1B24,4px 0 0 #0A1B24}
 .D .cbody{display:block;background:#3B2A24;padding:16px 14px 18px;box-shadow:-4px 0 0 #0A1B24,4px 0 0 #0A1B24,0 4px 0 #0A1B24}
 .D .scr{display:block;position:relative;aspect-ratio:425/537;background:#123B44;box-shadow:0 0 0 4px #0A1B24;overflow:hidden}
 .D .scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -102,18 +103,18 @@ body{margin:0;background:#1E1A22;color:#0A1B24}
 .D .detail{display:block;margin-top:32px;padding:24px 28px}
 .D .dgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
 .D .ex{border-left:4px solid #0A1B24;padding-left:18px}
-.D .exn{margin:0;font-family:Silkscreen,monospace;font-size:15px;color:#C2410C}
-.D .ext{margin:8px 0 0;font-size:16px;line-height:1.55;color:#2B3A42}
+.D .exn{margin:0;font-family:Silkscreen,monospace;font-size:max(15px,var(--lab));color:#C2410C}
+.D .ext{margin:8px 0 0;font-size:max(16px,var(--txt));line-height:1.55;color:#2B3A42}
 .D .detail p{margin:0}
 .D .s4 .art{aspect-ratio:1264/848;width:max(100%,calc(996px*1264/848))}
 .D .s4 .wrap{padding-top:80px}
-.D .tw{position:absolute;left:calc(50% - 20px);right:calc(50% - 624px);top:80px;display:flex;flex-direction:column;gap:14px}
-.D .toast{display:flex;gap:14px;align-items:flex-start;padding:12px 16px;background:#FFF4E6;box-shadow:0 -4px 0 #0A1B24,0 4px 0 #0A1B24,-4px 0 0 #0A1B24,4px 0 0 #0A1B24,6px 6px 0 2px rgba(10,27,36,.35);transition:opacity .35s steps(4),transform .35s steps(4)}
+.D .tw{position:absolute;left:calc(50% - 20px);right:calc(50% - 624px);top:80px;display:flex;flex-direction:column;gap:calc(14px/var(--k))}
+.D .toast{display:flex;gap:14px;align-items:flex-start;padding:calc(12px/var(--k)) 16px;background:#FFF4E6;box-shadow:0 -4px 0 #0A1B24,0 4px 0 #0A1B24,-4px 0 0 #0A1B24,4px 0 0 #0A1B24,6px 6px 0 2px rgba(10,27,36,.35);transition:opacity .35s steps(4),transform .35s steps(4)}
 @keyframes pop-d{to{opacity:1;transform:none}}
 .D .bell{flex:none;width:48px;height:48px;box-shadow:0 0 0 3px #0A1B24;image-rendering:pixelated}
-.D .tlab{font:700 10.5px/1 'JetBrains Mono',monospace;color:#3E6B78;letter-spacing:.08em}
-.D .ttl{font-family:Silkscreen,monospace;font-size:15px;margin:6px 0 4px}
-.D .tbd{font-size:14px;line-height:1.45;color:#2B3A42}
+.D .tlab{font:700 calc(10.5px*var(--k))/1 'JetBrains Mono',monospace;color:#3E6B78;letter-spacing:.08em}
+.D .ttl{font-family:Silkscreen,monospace;font-size:max(15px,var(--lab));margin:6px 0 4px}
+.D .tbd{font-size:max(14px,var(--txt));line-height:1.45;color:#2B3A42}
 .D .s5 .art{aspect-ratio:1200/896;width:max(100%,calc(1196px*1200/896))}
 .D .s5 .wrap{padding:84px 64px 0}
 .D .skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:40px}
@@ -136,11 +137,11 @@ body{margin:0;background:#1E1A22;color:#0A1B24}
 .D .crow2{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:40px;align-items:center;padding-top:30px;border-top:4px dashed #0A1B24}
 .D .isles{position:absolute;z-index:2;left:480px;width:660px;top:40px;bottom:40px;display:flex;flex-direction:column;justify-content:space-evenly}
 .D .about{position:relative;padding:30px 34px}
-.D .trait{display:inline-block;font:700 12.5px/1 'JetBrains Mono',monospace;background:#F3C553;color:#0A1B24;padding:8px 10px;box-shadow:0 0 0 2px #0A1B24;margin:0 10px 0 0}
+.D .trait{display:inline-block;font:700 max(12.5px,var(--lab))/1 'JetBrains Mono',monospace;background:#F3C553;color:#0A1B24;padding:8px 10px;box-shadow:0 0 0 2px #0A1B24;margin:0 10px 0 0}
 .D .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
 .D .fact{background:#fff;padding:14px;box-shadow:0 0 0 3px #0A1B24}
-.D .fact b{display:block;font-family:Silkscreen,monospace;font-weight:400;font-size:16px}
-.D .fact span{display:block;margin-top:6px;font-size:15px;line-height:1.45;color:#2B3A42}
+.D .fact b{display:block;font-family:Silkscreen,monospace;font-weight:400;font-size:max(16px,var(--lab))}
+.D .fact span{display:block;margin-top:6px;font-size:max(15px,var(--txt));line-height:1.45;color:#2B3A42}
 .D .save{position:relative;padding:28px 34px;text-align:center}
 .D .float{position:absolute;z-index:2;animation:bob-d 2.4s ease-in-out infinite}
 @keyframes bob-d{50%{transform:translateY(-12px)}}
@@ -229,13 +230,13 @@ body{margin:0;background:#1E1A22;color:#0A1B24}
 <div class="D">
 <div class="fit"><div class="pg" id="dpg">
 <section class="sec s1" id="top" aria-label="Hero">
-<img loading="lazy" decoding="async" class="bg1" src="assets/attic.webp" alt="Pixel-art attic office in an Amsterdam canal house: Eve works at two monitors by the window">
+<picture><source media="(max-width: 899.98px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img fetchpriority="high" decoding="async" class="bg1" src="assets/attic.webp" alt="Pixel-art attic office in an Amsterdam canal house: Eve works at two monitors by the window"></picture>
 <nav class="pn nav" aria-label="On this page"><a class="d" href="#top" style="font-size: 22px; color: #E0531A; font-weight: 700; text-decoration: none">EVE.</a><div class="navl"><a href="#classes">Classes</a><a href="#skills">Skills</a><a href="#push">Notifications</a><a href="#projects">Projects</a><a href="#about">About</a></div><a class="btn" href="#contact" style="height: 40px">GET IN TOUCH</a></nav>
 <div class="pn hero" style="left: calc(50% - 663px); bottom: 259px; position: absolute; width: 588px">
 <p class="eb">★ AMSTERDAM-BASED · NOW ACCEPTING QUESTS</p>
 <h1 class="d h1">EVE FLOREA</h1>
-<p style="margin: 20px 0 0; font-size: 20px; font-weight: 600">Digital Marketing &amp; Campaign Manager</p>
-<p style="margin: 8px 0 0; font-size: 17px; line-height: 1.5; font-weight: 600">B2C &amp; B2B campaigns.</p>
+<p style="margin: 20px 0 0; font-size: max(20px, var(--txt)); font-weight: 600">Digital Marketing &amp; Campaign Manager</p>
+<p style="margin: 8px 0 0; font-size: max(17px, var(--txt)); line-height: 1.5; font-weight: 600">B2C &amp; B2B campaigns.</p>
 
 <div style="display: flex; gap: 16px; margin-top: 24px"><a class="btn" href="#classes">LESS TALK, MORE LAUNCH →</a></div>
 </div>
@@ -248,7 +249,7 @@ body{margin:0;background:#1E1A22;color:#0A1B24}
 <div></div>
 <div class="right">
 <div class="pn" style="padding: 22px 28px"><p class="eb">CHARACTER SELECT</p><h2 class="h2" style="font-size: 40px">Choose your class</h2><p class="sub">One marketer, five ways to play. Same me, different gear.</p></div>
-<div class="pn np" aria-live="polite"><p class="eb" style="font-size: 16px">NOW PLAYING</p><div class="cl-pane" data-cls="1"><div class="d" style="font-size: 30px; line-height: 1.05; margin-top: 10px">THE AUTOMATOR</div><p style="font: 500 14px/1.5 'JetBrains Mono', monospace; color: #3E6B78; margin-top: 10px">Gear: Automation, CRM and Custom Journeys</p><p style="font-size: 18px; line-height: 1.5; margin-top: 14px"><b>Push, but polite.</b> Automated notification flows that know when to whisper and when to wait. Right person, right moment, no 3 a.m. pings.</p></div><div class="cl-pane" data-cls="2" hidden><div class="d" style="font-size: 30px; line-height: 1.05; margin-top: 10px">THE STORYTELLER</div><p style="font: 500 14px/1.5 'JetBrains Mono', monospace; color: #3E6B78; margin-top: 10px">Gear: long cardigan · Item: the quill</p><p style="font-size: 18px; line-height: 1.5; margin-top: 14px"><b>Content that earns the scroll.</b> Web, app and social content for a brand. Every word on a mission, none on vacation.</p></div><div class="cl-pane" data-cls="3" hidden><div class="d" style="font-size: 30px; line-height: 1.05; margin-top: 10px">THE SEEKER</div><p style="font: 500 14px/1.5 'JetBrains Mono', monospace; color: #3E6B78; margin-top: 10px">Gear: SEO &amp; GEO and AI answers</p><p style="font-size: 18px; line-height: 1.5; margin-top: 14px"><b>Found by Google. Quoted by people and bots.</b> Content written to rank in search and to get cited when people ask AI assistants instead.</p></div><div class="cl-pane" data-cls="4" hidden><div class="d" style="font-size: 30px; line-height: 1.05; margin-top: 10px">THE CAMPAIGNER</div><p style="font: 500 14px/1.5 'JetBrains Mono', monospace; color: #3E6B78; margin-top: 10px">Gear: A/B tests, planning and budgets</p><p style="font-size: 18px; line-height: 1.5; margin-top: 14px"><b>Two versions enter. The data picks the winner.</b> If it scrolls, I've probably advertised on it.</p></div><div class="cl-pane" data-cls="5" hidden><div class="d" style="font-size: 30px; line-height: 1.05; margin-top: 10px">THE DIPLOMAT</div><p style="font: 500 14px/1.5 'JetBrains Mono', monospace; color: #3E6B78; margin-top: 10px">Gear: Partnerships and Programmes</p><p style="font-size: 18px; line-height: 1.5; margin-top: 14px"><b>Big names, shared magic, signed and delivered.</b> Global brand partnerships, EU-funded programmes and rooms full of decision makers.</p></div></div>
+<div class="pn np" aria-live="polite"><p class="eb" style="font-size: max(16px, var(--lab))">NOW PLAYING</p><div class="cl-pane" data-cls="1"><div class="d" style="font-size: 30px; line-height: 1.05; margin-top: 10px">THE AUTOMATOR</div><p style="font: 500 max(14px, var(--lab))/1.5 'JetBrains Mono', monospace; color: #3E6B78; margin-top: 10px">Gear: Automation, CRM and Custom Journeys</p><p style="font-size: max(18px, var(--txt)); line-height: 1.5; margin-top: 14px"><b>Push, but polite.</b> Automated notification flows that know when to whisper and when to wait. Right person, right moment, no 3 a.m. pings.</p></div><div class="cl-pane" data-cls="2" hidden><div class="d" style="font-size: 30px; line-height: 1.05; margin-top: 10px">THE STORYTELLER</div><p style="font: 500 max(14px, var(--lab))/1.5 'JetBrains Mono', monospace; color: #3E6B78; margin-top: 10px">Gear: long cardigan · Item: the quill</p><p style="font-size: max(18px, var(--txt)); line-height: 1.5; margin-top: 14px"><b>Content that earns the scroll.</b> Web, app and social content for a brand. Every word on a mission, none on vacation.</p></div><div class="cl-pane" data-cls="3" hidden><div class="d" style="font-size: 30px; line-height: 1.05; margin-top: 10px">THE SEEKER</div><p style="font: 500 max(14px, var(--lab))/1.5 'JetBrains Mono', monospace; color: #3E6B78; margin-top: 10px">Gear: SEO &amp; GEO and AI answers</p><p style="font-size: max(18px, var(--txt)); line-height: 1.5; margin-top: 14px"><b>Found by Google. Quoted by people and bots.</b> Content written to rank in search and to get cited when people ask AI assistants instead.</p></div><div class="cl-pane" data-cls="4" hidden><div class="d" style="font-size: 30px; line-height: 1.05; margin-top: 10px">THE CAMPAIGNER</div><p style="font: 500 max(14px, var(--lab))/1.5 'JetBrains Mono', monospace; color: #3E6B78; margin-top: 10px">Gear: A/B tests, planning and budgets</p><p style="font-size: max(18px, var(--txt)); line-height: 1.5; margin-top: 14px"><b>Two versions enter. The data picks the winner.</b> If it scrolls, I've probably advertised on it.</p></div><div class="cl-pane" data-cls="5" hidden><div class="d" style="font-size: 30px; line-height: 1.05; margin-top: 10px">THE DIPLOMAT</div><p style="font: 500 max(14px, var(--lab))/1.5 'JetBrains Mono', monospace; color: #3E6B78; margin-top: 10px">Gear: Partnerships and Programmes</p><p style="font-size: max(18px, var(--txt)); line-height: 1.5; margin-top: 14px"><b>Big names, shared magic, signed and delivered.</b> Global brand partnerships, EU-funded programmes and rooms full of decision makers.</p></div></div>
 </div>
 </div></div>
 </section>
@@ -277,19 +278,19 @@ body{margin:0;background:#1E1A22;color:#0A1B24}
 <div class="pn combo">
 <div class="crow">
 <div>
-<p class="eb" style="font-size: 16px">ABOUT EVE</p>
+<p class="eb" style="font-size: max(16px, var(--lab))">ABOUT EVE</p>
 <div class="d" style="font-size: 40px; line-height: 1.08; margin-top: 14px">The player behind the classes</div>
-<p style="font-size: 20px; line-height: 1.55; margin: 18px 0 0; color: #2B3A42">Action-driven by nature: less talk, more launch. Empathic enough to know what people need before the brief says it, and the one the team relies on when the deadline gets close.</p>
+<p style="font-size: max(20px, var(--txt)); line-height: 1.55; margin: 18px 0 0; color: #2B3A42">Action-driven by nature: less talk, more launch. Empathic enough to know what people need before the brief says it, and the one the team relies on when the deadline gets close.</p>
 <p style="margin: 22px 0 0"><span class="trait">ADAPTABLE</span><span class="trait">EMPATHIC</span><span class="trait">RELIABLE</span></p>
-<a class="btn btn2" href="Evelin-Ioana-Florea-CV.pdf" target="_blank" rel="noopener" style="margin-top: 24px">VIEW MY CV ↗</a>
+<a class="btn btn2" href="https://www.linkedin.com/in/evelin-ioana-florea" target="_blank" rel="noopener" style="margin-top: 24px">REQUEST MY CV ↗</a>
 </div>
-<div class="facts"><div class="fact" style="width: 319px"><b>Psychology-based</b><span>A psychology master's. I know why people click.</span></div><div class="fact" style="width: 319px"><b>Privacy focused</b><span>A former Data Protection Officer. I know how to protect their data when they do.</span></div><div class="fact" style="width: 319px"><b>Action driven&nbsp;</b><span>Fluent in getting things of the ground. I know a good idea only counts once it's live.</span></div></div>
+<div class="facts"><div class="fact" style="width: 319px"><b>Psychology-based</b><span>A psychology master's. I know why people click.</span></div><div class="fact" style="width: 319px"><b>Privacy focused</b><span>A former Data Protection Officer. I know how to protect their data when they do.</span></div><div class="fact" style="width: 319px"><b>Action driven&nbsp;</b><span>Fluent in getting things off the ground. I know a good idea only counts once it's live.</span></div></div>
 </div>
 <div class="crow2" id="contact">
 <div>
-<p class="eb" style="font-size: 16px">SAVE POINT reached</p>
+<p class="eb" style="font-size: max(16px, var(--lab))">SAVE POINT reached</p>
 <div class="d" style="font-size: 30px; line-height: 1.12; margin-top: 12px">Eve would like to send you spells.</div>
-<p style="font-size: 18px; line-height: 1.55; margin: 12px 0 0; color: #2B3A42">Only the good kind: ideas, launches, results and the occasional enchantment. Zero spam. <br>Unsubscribe never needed.</p>
+<p style="font-size: max(18px, var(--txt)); line-height: 1.55; margin: 12px 0 0; color: #2B3A42">Only the good kind: ideas, launches, results and the occasional enchantment. Zero spam. <br>Unsubscribe never needed.</p>
 </div>
 <div style="display: flex; flex-direction: column; gap: 18px; align-items: stretch"><a class="btn" href="https://www.linkedin.com/in/evelin-ioana-florea" target="_blank" rel="noopener" style="justify-content: center">ALLOW ON LINKEDIN ↗</a></div>
 </div>
@@ -297,14 +298,14 @@ body{margin:0;background:#1E1A22;color:#0A1B24}
 </section>
 <footer class="foot"><i class="star" style="left: 80px; top: 40px; opacity: 0.8"></i><i class="star" style="left: 220px; top: 90px; opacity: 0.5"></i><i class="star" style="left: 400px; top: 30px; opacity: 0.9"></i><i class="star" style="left: 610px; top: 70px; opacity: 0.6"></i><i class="star" style="left: 830px; top: 24px; opacity: 0.7"></i><i class="star" style="left: 990px; top: 96px; opacity: 0.5"></i><i class="star" style="left: 1160px; top: 44px; opacity: 0.9"></i><i class="star" style="left: 1330px; top: 80px; opacity: 0.6"></i><i class="star" style="left: 520px; top: 130px; opacity: 0.4"></i><i class="star" style="left: 1250px; top: 150px; opacity: 0.5"></i><i class="star" style="left: 150px; top: 170px; opacity: 0.4"></i><i class="star" style="left: 700px; top: 200px; opacity: 0.3"></i><div class="ground"></div>
 <img loading="lazy" decoding="async" class="camp" src="assets/campfire.webp" alt="Pixel Eve warming her hands at a campfire">
-<div class="fnav"><div class="d" style="font-size: 30px; line-height: 1.1; color: #F3C553">Rest here. Progress saved.</div><nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 16px"><a class="btn btn2" href="#classes" style="height: 40px; font-size: 12px">CLASSES</a><a class="btn btn2" href="#skills" style="height: 40px; font-size: 12px">SKILLS</a><a class="btn btn2" href="#push" style="height: 40px; font-size: 12px">NOTIFICATIONS</a><a class="btn btn2" href="#projects" style="height: 40px; font-size: 12px">PROJECTS</a><a class="btn btn2" href="#about" style="height: 40px; font-size: 12px">ABOUT</a><a class="btn" href="#top" style="height: 40px; font-size: 12px">▲ BACK TO START</a></nav><p style="margin: 0; font-size: 15px; color: #C9D3E0"><a href="https://www.linkedin.com/in/evelin-ioana-florea" target="_blank" rel="noopener" style="color: #C9D3E0">LinkedIn ↗</a></p></div>
-<p class="d" style="position: absolute; left: calc(50% - 180px); bottom: 36px; margin: 0; font-size: 13px; color: #FFF4E6">Grown in a neon forest · Powered by Eve</p>
+<div class="fnav"><div class="d" style="font-size: 30px; line-height: 1.1; color: #F3C553">Rest here. Progress saved.</div><nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 16px"><a class="btn btn2" href="#classes" style="height: 40px; font-size: max(12px, var(--lab))">CLASSES</a><a class="btn btn2" href="#skills" style="height: 40px; font-size: max(12px, var(--lab))">SKILLS</a><a class="btn btn2" href="#push" style="height: 40px; font-size: max(12px, var(--lab))">NOTIFICATIONS</a><a class="btn btn2" href="#projects" style="height: 40px; font-size: max(12px, var(--lab))">PROJECTS</a><a class="btn btn2" href="#about" style="height: 40px; font-size: max(12px, var(--lab))">ABOUT</a><a class="btn" href="#top" style="height: 40px; font-size: max(12px, var(--lab))">▲ BACK TO START</a></nav><p style="margin: 0; font-size: max(15px, var(--txt)); color: #C9D3E0"><a href="https://www.linkedin.com/in/evelin-ioana-florea" target="_blank" rel="noopener" style="color: #C9D3E0">LinkedIn ↗</a></p></div>
+<p class="d" style="position: absolute; left: calc(50% - 180px); bottom: 36px; margin: 0; font-size: max(13px, var(--lab)); color: #FFF4E6">Grown in a neon forest · Powered by Eve</p>
 </footer>
 </div></div>
 </div>
 <div class="M">
 <div class="pg">
-<section class="sec s1" id="m-top" aria-label="Hero"><img loading="lazy" decoding="async" class="bg1" src="assets/attic-mobile.webp" alt="Pixel-art attic office: Eve at her desk"><nav class="pn nav" aria-label="On this page"><a class="d" href="#m-top" style="font-size: 18px; color: #E0531A; text-decoration: none">EVE.</a><a class="btn" href="#m-contact" style="min-height: 36px; font-size: 11px">GET IN TOUCH</a></nav>
+<section class="sec s1" id="m-top" aria-label="Hero"><picture><source media="(min-width: 900px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img fetchpriority="high" decoding="async" class="bg1" src="assets/attic-mobile.webp" alt="Pixel-art attic office: Eve at her desk"></picture><nav class="pn nav" aria-label="On this page"><a class="d" href="#m-top" style="font-size: 18px; color: #E0531A; text-decoration: none">EVE.</a><a class="btn" href="#m-contact" style="min-height: 36px; font-size: 11px">GET IN TOUCH</a></nav>
 <div class="pn hero"><p class="eb">★ AMSTERDAM-BASED · NOW ACCEPTING QUESTS</p><h1 class="d" style="font-size: 38px; line-height: 1; margin: 12px 0 0; color: #E0531A; text-shadow: 3px 3px 0 #0A1B24; white-space: nowrap">EVE FLOREA</h1><p style="margin: 14px 0 0; font-size: 16px; line-height: 1.5; font-weight: 600">Digital Marketing &amp; Campaign Manager</p><p style="margin: 6px 0 0; font-size: 14.5px; line-height: 1.5; font-weight: 600">B2C &amp; B2B campaigns.</p><a class="btn" href="#m-classes" style="margin-top: 16px">LESS TALK, MORE LAUNCH →</a></div>
 <a class="d start" href="#m-classes">PRESS START ▼</a></section>
 <section class="sec s2" id="m-classes" aria-label="Choose your class"><div class="head" aria-hidden="true"><img loading="lazy" decoding="async" class="bg" src="assets/loadout.webp" alt=""><img loading="lazy" decoding="async" class="spr" src="assets/class-automator.webp" alt="" data-cls="1" style="opacity: 1"><img loading="lazy" decoding="async" class="spr" src="assets/class-storyteller.webp" alt="" data-cls="2" style="opacity: 0"><img loading="lazy" decoding="async" class="spr" src="assets/class-seeker.webp" alt="" data-cls="3" style="opacity: 0"><img loading="lazy" decoding="async" class="spr" src="assets/class-campaigner.webp" alt="" data-cls="4" style="opacity: 0"><img loading="lazy" decoding="async" class="spr" src="assets/class-diplomat.webp" alt="" data-cls="5" style="opacity: 0"></div>
@@ -317,7 +318,7 @@ body{margin:0;background:#1E1A22;color:#0A1B24}
 <div class="in"><div class="pn" style="padding: 16px 18px"><p class="eb">SAVED GAMES</p><h2 class="h2">Projects I've played</h2><p class="sub">Six approaches. Insert coin. More to come.</p></div><div class="cabs" role="group" aria-label="Projects"><button type="button" class="cab" data-prj="1" aria-pressed="true"><span class="marq" data-mq="#F3C553" style="background: #FFF4E6">FAST LEARNER, FULL OWNER</span><span class="cbody"><span class="scr"><img loading="lazy" decoding="async" src="assets/loop-learner.webp" alt=""></span></span></button><button type="button" class="cab" data-prj="2" aria-pressed="false"><span class="marq" data-mq="#5BC0D8" style="background: #5BC0D8">TURNS MARKETING INTO LEADS</span><span class="cbody"><span class="scr"><img loading="lazy" decoding="async" src="assets/loop-leads.webp" alt=""></span></span></button><button type="button" class="cab" data-prj="3" aria-pressed="false"><span class="marq" data-mq="#E0531A" style="background: #E0531A">CURIOUS TESTER, DATA-BACKED</span><span class="cbody"><span class="scr"><img loading="lazy" decoding="async" src="assets/loop-tester.webp" alt=""></span></span></button><button type="button" class="cab" data-prj="4" aria-pressed="false"><span class="marq" data-mq="#B98AE0" style="background: #B98AE0">GOOD WITH BUDGETS, BETTER WITH PEOPLE</span><span class="cbody"><span class="scr"><img loading="lazy" decoding="async" src="assets/loop-budgets.webp" alt=""></span></span></button><button type="button" class="cab" data-prj="5" aria-pressed="false"><span class="marq" data-mq="#E86A8E" style="background: #E86A8E">CREATIVE WITH FRESH PERSPECTIVE</span><span class="cbody"><span class="scr"><img loading="lazy" decoding="async" src="assets/loop-creative.webp" alt=""></span></span></button><button type="button" class="cab" data-prj="6" aria-pressed="false"><span class="marq" data-mq="#8FD16A" style="background: #8FD16A">SEES IT FROM EVERY ANGLE</span><span class="cbody"><span class="scr"><img loading="lazy" decoding="async" src="assets/loop-angles.webp" alt=""></span></span></button></div><div class="pn" style="padding: 16px 18px" aria-live="polite"><p class="eb">NOW PLAYING</p><div class="pr-pane" data-prj="1"><div class="d" style="font-size: 17px; line-height: 1.2; margin-top: 8px">Fast learner, full owner.</div><div class="ex"><p class="exn">Podcast</p><p class="ext">Took a brand podcast from idea to launch, owning the budget, timeline and content.</p></div><div class="ex"><p class="exn">AI search</p><p class="ext">Started optimising for AI search while GEO was still new and now build my own AI agents and flows.</p></div></div><div class="pr-pane" data-prj="2" hidden><div class="d" style="font-size: 17px; line-height: 1.2; margin-top: 8px">Turns marketing into leads.</div><div class="ex"><p class="exn">Black Friday campaign</p><p class="ext">Led SEO and GEO for key Black Friday pages and made a quick call that kept us competitive when the market shifted.</p></div><div class="ex"><p class="exn">B2B events</p><p class="ext">A room full of decision makers and a plan for every minute, organised with the sales team.</p></div></div><div class="pr-pane" data-prj="3" hidden><div class="d" style="font-size: 17px; line-height: 1.2; margin-top: 8px">Curious tester, data-backed.</div><div class="ex"><p class="exn">Automated push notifications</p><p class="ext">Built a push programme from scratch that grew open rates yearly.</p></div><div class="ex"><p class="exn">Number share</p><p class="ext">Worked with developers to position a paid smartwatch feature, so customers would want to add it to their cart.</p></div></div><div class="pr-pane" data-prj="4" hidden><div class="d" style="font-size: 17px; line-height: 1.2; margin-top: 8px">Good with budgets, better with people.</div><div class="ex"><p class="exn">Partnerships</p><p class="ext">Negotiated co-branding partnerships with well-known brands, from shared goals to budget.</p></div><div class="ex"><p class="exn">EU project coordination</p><p class="ext">Coordinated an EU-funded programme in person, boots in the field, from first meeting to final delivery.</p></div></div><div class="pr-pane" data-prj="5" hidden><div class="d" style="font-size: 17px; line-height: 1.2; margin-top: 8px">Creative with fresh perspective.</div><div class="ex"><p class="exn">Influencer campaign</p><p class="ext">Launched a brand's first influencer programme from zero, bringing in 40+ leads.</p></div><div class="ex"><p class="exn">Content</p><p class="ext">Researched, created and launched content that's useful for readers and for the business, with reader interaction around 45%.</p></div></div><div class="pr-pane" data-prj="6" hidden><div class="d" style="font-size: 17px; line-height: 1.2; margin-top: 8px">Sees it from every angle.</div><div class="ex"><p class="exn">From survey to strategy</p><p class="ext">Pushed for research on a brand-new audience, and the findings shaped the whole campaign.</p></div><div class="ex"><p class="exn">Community management</p><p class="ext">Stayed close to users and fed what they needed back into our marketing.</p></div></div></div></div></section>
 <section class="sec s6" id="m-about" aria-label="About Eve"><div class="head"><img loading="lazy" decoding="async" class="bg" src="assets/rooftop-mobile.webp" alt="Pixel-art Amsterdam rooftops at golden hour"></div>
 <div class="in"><div class="portrait"><img loading="lazy" decoding="async" src="assets/portrait.webp" alt="Pixel portrait of Eve, blinking"></div>
-<div class="pn" style="padding: 18px"><p class="eb">ABOUT EVE</p><div class="d" style="font-size: 22px; line-height: 1.15; margin-top: 10px">The player behind the classes</div><p style="font-size: 14.5px; line-height: 1.55; margin: 10px 0 0; color: #2B3A42">Action-driven by nature: less talk, more launch. Empathic enough to know what people need before the brief says it, and the one the team relies on when the deadline gets close.</p><p style="margin: 12px 0 0"><span class="trait">ADAPTABLE</span><span class="trait">EMPATHIC</span><span class="trait">RELIABLE</span></p><div style="display: flex; flex-direction: column; gap: 12px; margin-top: 10px"><div class="fact"><b>Psychology-based</b><span>A psychology master's. I know why people click.</span></div><div class="fact"><b>Privacy focused</b><span>A former Data Protection Officer. I know how to protect their data when they do.</span></div><div class="fact"><b>Action driven&nbsp;</b><span>Fluent in getting things of the ground. I know a good idea only counts once it's live.</span></div></div><a class="btn btn2" href="Evelin-Ioana-Florea-CV.pdf" target="_blank" rel="noopener" style="margin-top: 16px">VIEW MY CV ↗</a></div>
+<div class="pn" style="padding: 18px"><p class="eb">ABOUT EVE</p><div class="d" style="font-size: 22px; line-height: 1.15; margin-top: 10px">The player behind the classes</div><p style="font-size: 14.5px; line-height: 1.55; margin: 10px 0 0; color: #2B3A42">Action-driven by nature: less talk, more launch. Empathic enough to know what people need before the brief says it, and the one the team relies on when the deadline gets close.</p><p style="margin: 12px 0 0"><span class="trait">ADAPTABLE</span><span class="trait">EMPATHIC</span><span class="trait">RELIABLE</span></p><div style="display: flex; flex-direction: column; gap: 12px; margin-top: 10px"><div class="fact"><b>Psychology-based</b><span>A psychology master's. I know why people click.</span></div><div class="fact"><b>Privacy focused</b><span>A former Data Protection Officer. I know how to protect their data when they do.</span></div><div class="fact"><b>Action driven&nbsp;</b><span>Fluent in getting things off the ground. I know a good idea only counts once it's live.</span></div></div><a class="btn btn2" href="https://www.linkedin.com/in/evelin-ioana-florea" target="_blank" rel="noopener" style="margin-top: 16px">REQUEST MY CV ↗</a></div>
 <div class="pn" id="m-contact" style="padding: 18px"><p class="eb">SAVE POINT reached</p><div class="d" style="font-size: 20px; line-height: 1.2; margin-top: 10px">Eve would like to send you spells.</div><p style="font-size: 14.5px; line-height: 1.55; margin: 10px 0 0; color: #2B3A42">Only the good kind: ideas, launches, results and the occasional enchantment. Zero spam. <br>Unsubscribe never needed.</p><div style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px; align-items: flex-start"><a class="btn" href="https://www.linkedin.com/in/evelin-ioana-florea" target="_blank" rel="noopener">ALLOW ON LINKEDIN ↗</a></div></div></div></section>
 <footer class="foot"><img loading="lazy" decoding="async" class="cf" src="assets/campfire.webp" alt="Pixel Eve warming her hands at a campfire"><div class="d" style="font-size: 20px; color: #F3C553">Rest here. Progress saved.</div><nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 12px"><a class="btn btn2" href="#m-classes">CLASSES</a><a class="btn btn2" href="#m-skills">SKILLS</a><a class="btn btn2" href="#m-push">NOTIFICATIONS</a><a class="btn btn2" href="#m-projects">PROJECTS</a><a class="btn btn2" href="#m-about">ABOUT</a><a class="btn" href="#m-top">▲ BACK TO START</a></nav><p style="margin: 0; font-size: 13px; color: #C9D3E0"><a href="https://www.linkedin.com/in/evelin-ioana-florea" target="_blank" rel="noopener" style="color: #C9D3E0">LinkedIn ↗</a></p><p class="d" style="margin: 0; font-size: 11px">Grown in a neon forest · Powered by Eve</p></footer>
 </div>
@@ -327,7 +328,7 @@ body{margin:0;background:#1E1A22;color:#0A1B24}
   document.documentElement.classList.remove('no-js');
   var D=document.querySelector('.D'), M=document.querySelector('.M'), dpg=document.getElementById('dpg');
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function fit(){ if(getComputedStyle(D).display==='none') return; var w=document.documentElement.clientWidth, z=Math.min(w/1440,Math.max(1.6,window.innerHeight/900)); dpg.style.zoom=z; dpg.style.width=w/1440>z?Math.min(w/z,2200)+'px':''; }
+  function fit(){ if(getComputedStyle(D).display==='none') return; var w=document.documentElement.clientWidth, z=Math.min(w/1440,Math.max(1.6,window.innerHeight/900)); dpg.style.zoom=z; dpg.style.setProperty('--k',Math.max(1,1/z)); dpg.style.width=w/1440>z?Math.min(w/z,2200)+'px':''; }
   function setClass(root,n){
     root.querySelectorAll('button[data-cls]').forEach(function(b){var on=b.getAttribute('data-cls')===n;b.setAttribute('aria-pressed',on?'true':'false');b.style.background=on?'#F3C553':'#FFF4E6';});
     root.querySelectorAll('img[data-cls]').forEach(function(i){i.style.opacity=i.getAttribute('data-cls')===n?1:0;});

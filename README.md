@@ -5,9 +5,8 @@ Live at **https://eve-florea.github.io/spellbook/**. The address stays the same,
 ## What's in this folder
 
 ```
-index.html                    the whole site (desktop + mobile in one page)
-Evelin-Ioana-Florea-CV.pdf    the CV behind the "View my CV" button
-assets/                       artwork, animations, icons, favicon, share image
+index.html    the whole site (desktop + mobile in one page)
+assets/       artwork, animations, icons, favicon, share image
 ```
 
 No build step and no dependencies. It's plain HTML, CSS and a little JavaScript.
@@ -16,7 +15,7 @@ No build step and no dependencies. It's plain HTML, CSS and a little JavaScript.
 
 1. Open https://github.com/eve-florea/spellbook
 2. Click **Add file → Upload files**.
-3. Drag in **everything inside this folder**: `index.html`, `Evelin-Ioana-Florea-CV.pdf`, `README.md` and the whole `assets` folder. Dragging the folder keeps its structure.
+3. Drag in **everything inside this folder**: `index.html`, `README.md` and the whole `assets` folder. Dragging the folder keeps its structure.
 4. At the bottom, keep **Commit directly to the main branch**, write a message like `Fall 2026 portfolio`, and click **Commit changes**. The new `index.html` replaces the old one.
 5. Optional tidy-up: the old `eve-portrait.jpg` isn't used anymore. Open it, click **⋯ → Delete file**, and commit.
 
@@ -24,7 +23,7 @@ GitHub Pages is already switched on for this repo, so nothing else needs setting
 
 ## Updating later
 
-- **New CV:** upload a PDF with exactly the same name, `Evelin-Ioana-Florea-CV.pdf`, and it replaces the old one.
+- **CV:** it isn't published here on purpose. The "Request my CV" buttons link to LinkedIn, so please don't upload the PDF to this repo.
 - **Copy changes:** edit `index.html` on GitHub (pencil icon). Each line of text appears twice, once in the desktop layout (`<div class="D">`) and once in the mobile layout (`<div class="M">`), so change both.
 - To let someone else push updates, add them under **Settings → Collaborators**.
 
